@@ -10,7 +10,6 @@
     sort = -committerdate
 [commit]
     verbose = true
-	gpgsign = true
 [diff]
     algorithm = histogram
     colorMoved = default
@@ -33,8 +32,6 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-[tag]
-	gpgSign = true
     
 [include]
     path = ~/.config/git/config.local

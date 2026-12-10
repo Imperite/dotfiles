@@ -1,0 +1,7 @@
+# File for storing sensitive git config. Not managed by Chezmoi.
+[user]
+	# signingkey = 
+[commit]
+	gpgsign = true
+[tag]
+    gpgsign = true
