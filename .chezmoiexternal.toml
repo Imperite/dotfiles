@@ -17,16 +17,16 @@
 # Third-party plugins and themes: copy this block once per plugin, then add the
 # plugin name to plugins=(...) in your .zshrc.
 #
-# [".config/zsh/omz-custom/plugins/zsh-autosuggestions"]
-#     type = "archive"
-#     url = "https://github.com/zsh-users/zsh-autosuggestions/archive/master.tar.gz"
-#     exact = true
-#     stripComponents = 1
-#     refreshPeriod = "168h"
-#
-# [".config/zsh/omz-custom/plugins/zsh-syntax-highlighting"]
-#     type = "archive"
-#     url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/master.tar.gz"
-#     exact = true
-#     stripComponents = 1
-#     refreshPeriod = "168h"
+[".config/zsh/omz-custom/plugins/zsh-autosuggestions"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-autosuggestions/archive/master.tar.gz"
+    exact = true
+    stripComponents = 1
+    refreshPeriod = "168h"
+
+[".config/zsh/omz-custom/plugins/zsh-syntax-highlighting"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/master.tar.gz"
+    exact = true
+    stripComponents = 1
+    refreshPeriod = "168h"
