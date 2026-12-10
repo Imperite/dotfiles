@@ -1,0 +1,97 @@
+
+[tool.ruff]
+fix = true
+line-length = 88
+target-version = "py311"
+extend-exclude = ["**/migrations/**"]
+
+[tool.ruff.lint]
+extend-select = [
+    "B",   # Flake bugbear - bugchecking
+    "DJ",  # Django conventions
+    "I",   # import formatting
+    "E",
+    "W",   # Pycodestyle errors and warnings
+    "N",   # Pep8 naming
+    # "Q",   # string quotation standardization
+    "PIE", # more linter warnings
+    "PLE",
+    "PLW", # Pylint errors, warnings:
+    "RUF", # ruff formatting rules
+    "SIM", # Code simplification
+
+    # extras:
+    # "ERA", # commented code
+    # "BLE", # catch-all except statements
+    "A",   # warn on variable names shadowing existing tools
+    "C",   # list/dict comprehension issues
+    # "LOG", # logging use
+    "RET", # return/raise overcomplications
+    # "PTH", # use pathlib when possible
+    # "PERF", # performance anti-patterns
+    "PLR", #Pylint refactor
+    "D", # python docstring linting
+]
+ignore = [
+    "DJ001",  # nullable values in django string fields - part of requirements
+    "RUF012", # expects typing on defaults to prevent confusion
+    "RUF013",
+    "D10",   # Don't make documentation required (yet)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["PLR2004", "D"] # magic values + docstrings fine in tests
+
+# sorting, with separate section for django imports
+[tool.ruff.lint.isort]
+force-single-line = true
+known-first-party = ["dashboard", "gic_reporting"]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "django",
+    "first-party",
+    "local-folder",
+]
+
+[tool.ruff.lint.isort.sections]
+"django" = ["django"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.pep8-naming]
+extend-ignore-names = ["assert*"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.coverage.run]
+source = ["dashboard", "gic_reporting"]
+branch = true
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+    "manage.py",
+    "gic_reporting/wsgi.py",
+    "gic_reporting/asgi.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+# fail_under = 80  # enable once a baseline is known
+
+[tool.djlint]
+profile = "django"
+use_gitignore = true
+ignore = "H006,H030,H031"
+format_attribute_template_tags = false
+max_line_length = 120
+indent = 2
+extend_exclude = "static,node_modules"
