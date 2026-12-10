@@ -1,0 +1,40 @@
+# NOTE: User auth and machine-sepecific settings should be stored in ~/.config/git/config.local.
+
+[core]
+    editor = code --wait
+    autocrlf = input
+    pager = delta
+[init]
+    defaultBranch = main
+[branch]
+    sort = -committerdate
+[commit]
+    verbose = true
+	gpgsign = true
+[diff]
+    algorithm = histogram
+    colorMoved = default
+    colorMovedWS = allow-indentation-change
+	mnemonicPrefix = true
+[fetch]
+    prune = true
+[help]
+    autocorrect = prompt
+[merge]
+	conflictstyle = zdiff3
+[push]
+    autoSetupRemote = true
+[rebase]
+    updateRefs = true
+[rerere]
+    enabled = true
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[tag]
+	gpgSign = true
+    
+[include]
+    path = ~/.config/git/config.local
