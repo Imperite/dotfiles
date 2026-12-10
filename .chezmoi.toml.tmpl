@@ -1,0 +1,29 @@
+{{- /*
+  Per-machine chezmoi config. Rendered once by `chezmoi init`; answers are saved in
+  ~/.config/chezmoi/chezmoi.toml on that machine and never committed to the repo.
+  Re-run the prompts later with: chezmoi init --prompt
+*/ -}}
+{{- $machine := promptChoiceOnce . "machine" "Is this a work or personal machine" (list "personal" "work") -}}
+{{- $name := promptStringOnce . "name" "Full name for git commits" -}}
+{{- $email := promptStringOnce . "email" (printf "Git email to use on this %s machine" $machine) -}}
+{{- $isWSL := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+
+[data]
+    machine = {{ $machine | quote }}
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
+    isWSL = {{ $isWSL }}
+
+[add]
+    # Refuse to add a file if chezmoi spots something that looks like a token or key.
+    secrets = "error"
+
+[diff]
+    # Keep `chezmoi diff` focused on files.
+    exclude = ["scripts"]
+{{- if eq .chezmoi.os "windows" }}
+
+[interpreters.ps1]
+    command = "powershell"
+    args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass"]
+{{- end }}

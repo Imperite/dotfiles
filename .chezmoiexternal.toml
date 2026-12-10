@@ -1,0 +1,32 @@
+# Things chezmoi downloads for you instead of storing in this repo.
+# `chezmoi update` refreshes them once refreshPeriod has passed;
+# force a refresh with: chezmoi apply --refresh-externals
+#
+# Skipped on native Windows by .chezmoiignore.
+
+# Oh My Zsh itself. "exact" means chezmoi owns this folder completely, so don't
+# put your own plugins/themes inside ~/.oh-my-zsh - they go under ZSH_CUSTOM
+# (~/.config/zsh/omz-custom), which this repo manages separately.
+[".oh-my-zsh"]
+    type = "archive"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
+    exact = true
+    stripComponents = 1
+    refreshPeriod = "168h"
+
+# Third-party plugins and themes: copy this block once per plugin, then add the
+# plugin name to plugins=(...) in your .zshrc.
+#
+# [".config/zsh/omz-custom/plugins/zsh-autosuggestions"]
+#     type = "archive"
+#     url = "https://github.com/zsh-users/zsh-autosuggestions/archive/master.tar.gz"
+#     exact = true
+#     stripComponents = 1
+#     refreshPeriod = "168h"
+#
+# [".config/zsh/omz-custom/plugins/zsh-syntax-highlighting"]
+#     type = "archive"
+#     url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/master.tar.gz"
+#     exact = true
+#     stripComponents = 1
+#     refreshPeriod = "168h"

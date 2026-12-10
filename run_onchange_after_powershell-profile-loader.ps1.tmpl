@@ -1,0 +1,27 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Runs on Windows only. Makes your real $PROFILE - wherever Windows puts Documents,
+# including OneDrive-redirected folders - load the shared profile in ~/.config/powershell.
+# Safe to run repeatedly: it only appends the loader line if it isn't already there.
+
+$marker = '.config\powershell\Microsoft.PowerShell_profile.ps1'
+# Single-quoted on purpose: $HOME is expanded when the profile loads, not now.
+$loader = 'if (Test-Path "$HOME\.config\powershell\Microsoft.PowerShell_profile.ps1") { . "$HOME\.config\powershell\Microsoft.PowerShell_profile.ps1" }'
+
+$documents = [Environment]::GetFolderPath('MyDocuments')
+
+# PowerShell 7 and Windows PowerShell 5.1 read profiles from different folders.
+foreach ($folder in 'PowerShell', 'WindowsPowerShell') {
+    $profilePath = Join-Path $documents "$folder\Microsoft.PowerShell_profile.ps1"
+    New-Item -ItemType Directory -Force -Path (Split-Path $profilePath) | Out-Null
+
+    $existing = ''
+    if (Test-Path -LiteralPath $profilePath) {
+        $existing = [string](Get-Content -LiteralPath $profilePath -Raw)
+    }
+
+    if (-not $existing.Contains($marker)) {
+        Add-Content -LiteralPath $profilePath -Value $loader
+        Write-Host "chezmoi: added shared-profile loader to $profilePath"
+    }
+}
+{{- end }}

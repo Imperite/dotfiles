@@ -1,0 +1,54 @@
+# Paths here are TARGET paths (relative to your home folder), not source names.
+# This file is a template, so entries can depend on the OS and machine type.
+
+# Repo files that should never be copied into your home folder
+README.md
+LICENSE
+
+# Oh My Zsh writes its cache inside its own folder; don't let chezmoi fight it
+.oh-my-zsh/cache/**
+
+{{- if eq .chezmoi.os "windows" }}
+
+# --- Native Windows: no zsh, and some tools keep config under AppData instead ---
+.zshrc
+.zprofile
+.zshenv
+.oh-my-zsh
+.oh-my-zsh/**
+.config/zsh
+.config/zsh/**
+.terraformrc
+.nuget
+.nuget/**
+.config/pip
+.config/pip/**
+{{- else }}
+
+# --- Not Windows: skip everything under AppData ---
+AppData
+AppData/**
+{{- end }}
+
+{{- if ne .chezmoi.os "darwin" }}
+
+# --- Not macOS ---
+Library
+Library/**
+{{- end }}
+
+{{- if or (ne .chezmoi.os "linux") .isWSL }}
+
+# --- VS Code's Linux settings path only applies to desktop Linux (WSL uses the Windows side) ---
+.config/Code
+.config/Code/**
+{{- end }}
+
+{{- if not (stat (joinPath .chezmoi.sourceDir ".chezmoitemplates" "vscode-settings.json")) }}
+
+# --- VS Code settings not seeded yet (see README: "Seed VS Code settings").
+#     Until then, leave every machine's settings.json alone. ---
+.config/Code/**
+Library/Application Support/Code/**
+AppData/Roaming/Code/**
+{{- end }}

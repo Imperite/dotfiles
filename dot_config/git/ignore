@@ -1,0 +1,14 @@
+# Global gitignore (git reads ~/.config/git/ignore automatically on every OS).
+# OS and editor clutter only - project-specific ignores belong in each project.
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editors
+*.swp
+*~

@@ -1,0 +1,2 @@
+# Same line endings on every OS, so files don't show as changed after a Windows checkout.
+* text=auto eol=lf
