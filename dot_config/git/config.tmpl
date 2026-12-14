@@ -3,7 +3,6 @@
 [core]
     editor = code --wait
     autocrlf = input
-    pager = delta
 [init]
     defaultBranch = main
 [branch]
@@ -32,6 +31,23 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+    
+        
+{{ if lookPath "delta"}}
+# Delta-specific settings
+[core]
+    pager=delta
+[delta]
+    dark = true
+    navigate = true
+    line-numbers = true
+    hyperlinks = true
+    diff-so-fancy = true
+[interactive]
+    diffFilter = delta --color-only
+[pager]
+    blame=delta
+{{ end }} 
     
 [include]
     path = ~/.config/git/config.local

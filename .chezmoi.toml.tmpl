@@ -19,6 +19,9 @@
     secrets = "error"
 
 [diff]
+    {{- if lookPath "delta"}}
+    pager = "delta"
+    {{- end }}
     # Keep `chezmoi diff` focused on files.
     exclude = ["scripts"]
 {{- if eq .chezmoi.os "windows" }}
