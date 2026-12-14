@@ -1,0 +1,6 @@
+# Machine-specific shell customizations
+
+{{- if eq .machine "work" }}
+export NODE_EXTRA_CA_CERTS=""
+export NPM_TOKEN=""
+{{- end }}
