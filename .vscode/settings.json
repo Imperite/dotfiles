@@ -1,3 +1,4 @@
 {
-    "git.branchProtectionPrompt": "alwaysCommit"
+    "git.branchProtectionPrompt": "alwaysCommit",
+    "python.languageServer": "None"
 }

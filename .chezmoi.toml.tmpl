@@ -23,7 +23,7 @@
     pager = "delta"
     {{- end }}
     # Keep `chezmoi diff` focused on files.
-    exclude = ["scripts"]
+    exclude = ["scripts", "externals"]
 {{- if eq .chezmoi.os "windows" }}
 
 [interpreters.ps1]
