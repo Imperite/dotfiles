@@ -1,0 +1,22 @@
+[color "branch"]
+  current = cyan bold reverse
+  local = white
+  plain =
+  remote = cyan
+
+[color "status"]
+  added = green
+  changed = blue
+  header =
+  localBranch =
+  nobranch =
+  remoteBranch = cyan bold
+  unmerged = yellow bold reverse
+  untracked = black
+  updated = blue
+
+[color "diff"]
+  meta = black
+  frag = black
+  old = red
+  new = green

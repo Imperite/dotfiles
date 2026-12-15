@@ -1,4 +1,10 @@
 {
     "git.branchProtectionPrompt": "alwaysCommit",
-    "python.languageServer": "None"
+    "python.languageServer": "None",
+    "files.defaultLanguage": "properties",
+    "files.associations": {
+        "*.tmpl": "properties",
+        "*.toml": "properties",
+        "*.vault": "properties",
+    }
 }

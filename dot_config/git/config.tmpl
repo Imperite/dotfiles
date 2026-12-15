@@ -3,19 +3,40 @@
 [core]
     editor = code --wait
     autocrlf = input
+    fsmonitor = true
+    untrackedCache = true
+    whitespace = incomplete-line
+
+[advice]
+    addEmptyPathspec = false
+    statusHints = false
+    
+
 [init]
     defaultBranch = main
+
 [branch]
     sort = -committerdate
+
+[column]
+    ui = auto
+
+[apply]
+    whitespace = fix
 [commit]
     verbose = true
+    template = ~/.config/git/message
 [diff]
     algorithm = histogram
     colorMoved = default
     colorMovedWS = allow-indentation-change
 	mnemonicPrefix = true
+    renames = true
 [fetch]
+    all = true
     prune = true
+    pruneTags = true
+    writeCommitGraph = true
 [help]
     autocorrect = prompt
 [merge]
@@ -48,6 +69,14 @@
 [pager]
     blame=delta
 {{ end }} 
+
+[include]
+    path = ~/.config/git/colors
     
 [include]
     path = ~/.config/git/config.local
+
+# Sensitive settings go in config.vault
+# Chezmoi auto-creates this but does not track it.
+[include]
+	path = ~/.config/git/config.vault
