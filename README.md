@@ -12,12 +12,15 @@ No secrets should live in this repo. Anything machine-specific or sensitive goes
 This repository provides configuration for the following:
 - Git
    - [Delta pager] (https://github.com/dandavison/delta)
-- Github
+  - Github
 
 - VSCode
-- Ruff
+- pip/Python
+  - Ruff
 
 - Powershell
+- Alacritty
+-  tmux
 - ZSH
   - oh-my-zsh
 
@@ -71,7 +74,6 @@ ZSH global configuration lives in [.zshrc][#zsh-rc]. Private secrets and per-mac
 
 ## TODO
 
-- Add .editorconfig for wider support
-- Set up headless configuration
 - add linux desktop config
-- 
+- Explore tmux extensions and config
+ 
