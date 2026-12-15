@@ -1,3 +1,4 @@
+# see http://editorconfig.org/
 root = true
 
 [*]
@@ -15,3 +16,19 @@ max_line_length = 88
 indent_style = space
 indent_size = 4
 
+[*.{c,cc,cpp,h,hpp}]
+indent_style = space
+tab_width = 4
+indent_size = 4
+
+
+[*.{sh,zsh,bash}]
+indent_size = 4
+indent_style = tab
+
+[*.toml]
+indent_style = space
+indent_size = 4
+
+#unnecessary since default to 2; listed for clarity
+# [*.{html,css,scss,js,ts,json,yml,yaml}]
