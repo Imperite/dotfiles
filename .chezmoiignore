@@ -3,6 +3,7 @@
 # Repo files that should never be copied into your home folder
 README.md
 LICENSE
+.vscode
 
 # Oh My Zsh writes its cache inside its own folder
 .oh-my-zsh/cache/**
@@ -10,14 +11,6 @@ LICENSE
 {{- if eq .chezmoi.os "windows" }}
 
 # --- Native Windows: no zsh, and some tools keep config under AppData instead ---
-.zshrc
-.zprofile
-.zshenv
-.oh-my-zsh
-.oh-my-zsh/**
-.config/zsh
-.config/zsh/**
-.terraformrc
 .nuget
 .nuget/**
 .config/pip
@@ -39,4 +32,11 @@ Library/**
 {{- if or (ne .chezmoi.os "linux") .isWSL }}
 .config/Code
 .config/Code/**
+{{- end }}
+
+{{- if .isHeadless}}
+.config/**
+!.config/git/**
+!.config/pip/**
+!.config/zsh/**
 {{- end }}

@@ -4,6 +4,7 @@
   Re-run the prompts later with: chezmoi init --prompt
 */ -}}
 {{- $machine := promptChoiceOnce . "machine" "Is this a work or personal machine" (list "personal" "work") -}}
+{{- $isHeadless := promptBoolOnce . "isHeadless" "Is this machine headless"}}
 {{- $name := promptStringOnce . "name" "Full name for git commits" -}}
 {{- $email := promptStringOnce . "email" (printf "Git email to use on this %s machine" $machine) -}}
 {{- $isWSL := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
@@ -13,6 +14,7 @@
     name = {{ $name | quote }}
     email = {{ $email | quote }}
     isWSL = {{ $isWSL }}
+    isHeadless = {{ $isHeadless}}
 
 [add]
     # Refuse to add a file if chezmoi spots something that looks like a token or key.
@@ -24,13 +26,15 @@
     {{- end }}
     # Keep `chezmoi diff` focused on files.
     exclude = ["scripts", "externals"]
-{{- if eq .chezmoi.os "windows" }}
 
+{{- if eq .chezmoi.os "windows" }}
 [interpreters.ps1]
     command = "powershell"
     args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass"]
 {{- end }}
 
+{{ if not $isHeadless}}
 [edit]
   command = "code"
   args = ["--wait"]
+{{ end }}
