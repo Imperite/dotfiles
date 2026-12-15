@@ -1,5 +1,4 @@
 # NOTE: User auth and machine-sepecific settings should be stored in ~/.config/git/config.local.
-
 [core]
     editor = code --wait
     autocrlf = input
@@ -52,9 +51,8 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-    
-        
-{{ if lookPath "delta"}}
+         
+{{- if lookPath "delta"}}
 # Delta-specific settings
 [core]
     pager=delta
