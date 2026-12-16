@@ -75,7 +75,15 @@ ZSH global configuration lives in [.zshrc][#zsh-rc]. Private secrets and per-mac
 I recently learned the magic of winget for setting up windows environments. Here's the packages I use currently:
 
 ```ps
-winget install twpayne.chezmoi zoxide fz psmux Starship.Starship Microsoft.VisualStudioCode Git.Git dandavison.delta Alacritty.Alacritty
+winget install twpayne.chezmoi zoxide fzf psmux Starship.Starship Microsoft.VisualStudioCode Git.Git dandavison.delta Alacritty.Alacritty
+```
+
+## Mac Install
+
+Silicon Mac's won't install alacritty because apply requires a 100$ license to approve software. Not impressed.
+
+```console
+brew install chezmoi fzf git gh git-delta tmux zoxide starship
 ```
 
 ## TODO
