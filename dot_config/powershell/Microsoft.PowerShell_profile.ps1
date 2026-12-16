@@ -39,6 +39,12 @@ function Save-VSCodeSettings {
 # If you install Starship (works in both zsh and PowerShell), this picks it up.
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (& starship init powershell)
+    
+    function Invoke-Starship-TransientFunction {
+        &starship module character
+    }
+    
+    Enable-TransientPrompt
 }
 
 # --- machine-local overrides (never committed) -------------------------------------

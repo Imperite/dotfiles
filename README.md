@@ -71,6 +71,12 @@ ZSH global configuration lives in [.zshrc][#zsh-rc]. Private secrets and per-mac
 [#zsh-rc]: ./dot_zshrc
 [#zsh-rc-local]: ./create_dot_zshrc.local.tmpl
 
+## Windows Install
+I recently learned the magic of winget for setting up windows environments. Here's the packages I use currently:
+
+```ps
+winget install twpayne.chezmoi zoxide fz psmux Starship.Starship Microsoft.VisualStudioCode Git.Git dandavison.delta Alacritty.Alacritty
+```
 
 ## TODO
 

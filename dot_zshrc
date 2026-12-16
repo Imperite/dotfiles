@@ -117,3 +117,6 @@ if [ -z "$VSCODE_PYTHON_AUTOACTIVATE_GUARD" ]; then
     fi
 fi
 # <<< vscode python
+
+# Setup starship prompt
+eval "$(starship init zsh)"
