@@ -11,6 +11,8 @@ LICENSE
 {{- if eq .chezmoi.os "windows" }}
 
 # --- Native Windows: no zsh, and some tools keep config under AppData instead ---
+.config/zsh/**
+.oh-my-zsh/**
 .nuget
 .nuget/**
 .config/pip
