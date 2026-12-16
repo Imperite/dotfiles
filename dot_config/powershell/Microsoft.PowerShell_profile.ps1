@@ -47,6 +47,10 @@ if (Get-Command starship -ErrorAction SilentlyContinue) {
     Enable-TransientPrompt
 }
 
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { (zoxide init powershell | Out-String) })
+}
+
 # --- machine-local overrides (never committed) -------------------------------------
 $localProfile = Join-Path $HOME '.config/powershell/profile.local.ps1'
 if (Test-Path -LiteralPath $localProfile) { . $localProfile }
