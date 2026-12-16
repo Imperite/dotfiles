@@ -1,4 +1,7 @@
 {
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
+  },
   "[git-commit]": {
     "editor.rulers": [
       50,
@@ -12,48 +15,48 @@
     "editor.quickSuggestions": {
       "comments": "off",
       "other": "off",
-      "strings": "off",
+      "strings": "off"
     },
     "editor.unicodeHighlight.ambiguousCharacters": false,
     "editor.unicodeHighlight.invisibleCharacters": false,
     "editor.wordWrap": "bounded",
     "editor.wordWrapColumn": 80
   },
-  "[toml]": {
-    "editor.defaultFormatter": "tamasfe.even-better-toml",
-  },
   "[python]": {
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.codeActionsOnSave": {
       "source.fixAll": "always",
-      "source.organizeImports": "always",
+      "source.organizeImports": "always"
     },
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
     "editor.formatOnType": true,
-    "editor.wordBasedSuggestions": "allDocuments",
-  },
-  "[yaml][github-actions-workflow]": {
-    "editor.insertSpaces": true,
-    "editor.tabSize": 2,
-    "editor.autoIndent": "keep",
-    "diffEditor.ignoreTrimWhitespace": false,
-    "editor.defaultColorDecorators": "never",
-    "editor.quickSuggestions": {
-      "strings": true,
-      "other": true,
-      "comments": false
-    }
-  },
-  "[xml]": {
-    "editor.defaultFormatter": "redhat.vscode-xml",
+    "editor.wordBasedSuggestions": "allDocuments"
   },
   "[terraform]": {
     "editor.tabSize": 2
   },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml"
+  },
+  "[yaml][github-actions-workflow]": {
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.autoIndent": "keep",
+    "editor.defaultColorDecorators": "never",
+    "editor.insertSpaces": true,
+    "editor.quickSuggestions": {
+      "comments": false,
+      "other": true,
+      "strings": true
+    },
+    "editor.tabSize": 2
+  },
   "accessibility.dimUnfocused.enabled": true,
   "accessibility.signals.terminalBell": {
-    "sound": "off",
+    "sound": "off"
   },
   "auto-close-tag.activationOnLanguage": [
     "django-html",
@@ -77,6 +80,7 @@
     "HTML (Eex)",
     "plist",
   ],
+  "aws.cloudformation.telemetry.enabled": true,
   "azure.tenant": "",
   "azureLogicApps.showSavePrompt": false,
   "azureLogicAppsStandard.autoRuntimeDependenciesPath": "C:\\Users\\david.bradley\\.azurelogicapps\\dependencies",
@@ -90,12 +94,45 @@
   "azureResourceGroups.groupBy": "resourceGroup",
   "azureResourceGroups.selectedSubscriptions": [],
   "azureResourceGroups.showHiddenTypes": true,
+  "azureResourceManagerTools.parameterFiles": {
+    "/home/dbradley/git/ami-interim-reads-writer/deployment_template.json": "parameters.json",
+    "/home/dbradley/git/ami-interim-reads-writer/deployment-template.json": "parameters.json"
+  },
   "better-comments.highlightPlainText": true,
+  "chat.disableAIFeatures": true,
+  "chat.instructionsFilesLocations": {
+    ".claude/rules": true,
+    ".github/instructions": true,
+    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-collections-post-response.instructions.md": true,
+    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-collections-pre-request.instructions.md": true,
+    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-folder-post-response.instructions.md": true,
+    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-folder-pre-request.instructions.md": true,
+    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-http-request-post-response.instructions.md": true,
+    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-http-request-pre-request.instructions.md": true,
+    "~/.claude/rules": true,
+    "~/.copilot/instructions": true,
+    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-collections-post-response.instructions.md": true,
+    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-collections-pre-request.instructions.md": true,
+    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-folder-post-response.instructions.md": true,
+    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-folder-pre-request.instructions.md": true,
+    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-http-request-post-response.instructions.md": true,
+    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-http-request-pre-request.instructions.md": true
+  },
+  "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
+  "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
+  "debug.breakpointsView.presentation": "tree",
   "debug.onTaskErrors": "debugAnyway",
+  "dev.containers.optimisticallyLaunchDocker": false,
+  "dev.containers.repositoryConfigurationPaths": [
+    "~/development/devcontainers"
+  ],
   "diffEditor.experimental.showMoves": true,
+  "diffEditor.hideUnchangedRegions.enabled": true,
   "diffEditor.ignoreTrimWhitespace": false,
   "docker.extension.dockerEngineAvailabilityPrompt": false,
+  "docker.extension.enableComposeLanguageServer": false,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.experimentalGpuAcceleration": "editorView",
   "editor.formatOnSaveMode": "modificationsIfAvailable",
   "editor.indentSize": "tabSize",
   "editor.inlayHints.maximumLength": 80,
@@ -103,30 +140,55 @@
   "editor.minimap.enabled": false,
   "editor.quickSuggestions": {
     "comments": "on",
-    "strings": "on",
+    "strings": "on"
   },
-  "editor.rulers": [88],
+  "editor.rulers": [
+    88
+  ],
   "editor.stickyScroll.defaultModel": "foldingProviderModel",
   "editor.stickyScroll.enabled": true,
   "editor.stickyScroll.maxLineCount": 7,
+  "editor.textMateWebAssembly": true,
   "editor.trimAutoWhitespace": false,
   "editor.wrappingIndent": "deepIndent",
   "emmet.showSuggestionsAsSnippets": true,
   "emmet.triggerExpansionOnTab": true,
   "emmet.useInlineCompletions": true,
   "errorLens.codeLensTemplate": "$message $source($code)",
-  "errorLens.enabledDiagnosticLevels": ["error", "warning", "info"],
+  "errorLens.enabledDiagnosticLevels": [
+    "error",
+    "warning",
+    "info"
+  ],
   "errorLens.messageTemplate": " ",
+  "eslint.debug": true,
+  "explorer.autoReveal": "focusNoScroll",
   "files.associations": {
-    "Dockerfile": "dockerfile",
     "*.html": "django-html",
+    "Dockerfile": "dockerfile"
   },
   "files.autoSave": "onFocusChange",
   "files.trimTrailingWhitespaceInRegexAndStrings": false,
+  "git-graph.repository.commits.showSignatureStatus": true,
+  "git-graph.repository.sign.commits": true,
+  "git-graph.repository.sign.tags": true,
+  "git.alwaysSignOff": true,
   "git.autofetch": true,
-  "git.branchProtection": ["main", "master"],
+  "git.blame.ignoreWhitespace": true,
+  "git.branchProtection": [
+    "main",
+    "master"
+  ],
   "git.confirmSync": false,
+  "git.enableCommitSigning": true,
   "git.enableSmartCommit": true,
+  "git.inputValidation": true,
+  "git.openRepositoryInParentFolders": "always",
+  "git.verboseCommit": true,
+  "git.worktreeSymlinkFolders": [
+    "node_module/",
+    ".venv/"
+  ],
   "gitlab.duo.enabledWithoutGitlabProject": false,
   "gitlab.duoChat.enabled": false,
   "gitlab.duoCodeSuggestions.enabled": false,
@@ -143,7 +205,7 @@
   "html.format.templating": true,
   "html.format.wrapAttributes": "force-aligned",
   "htmlhint.options": {
-    "doctype-first": false,
+    "doctype-first": false
   },
   "jupyter.askForKernelRestart": false,
   "jupyter.enableExtendedPythonKernelCompletions": true,
@@ -151,25 +213,31 @@
   "jupyter.jupyterCommandLineArguments": [],
   "jupyter.jupyterLaunchTimeout": 600000,
   "jupyter.themeMatplotlibPlots": true,
-  "jupyter.widgetScriptSources": ["jsdelivr.com", "unpkg.com"],
+  "jupyter.widgetScriptSources": [
+    "jsdelivr.com",
+    "unpkg.com"
+  ],
+  "makefile.configureOnOpen": true,
   "markdown.preview.breaks": true,
   "mypy-type-checker.args": [
     "--no-strict-optional",
     "--ignore-missing-imports",
-    "--disable-error-code attr-defined",
+    "--disable-error-code attr-defined"
   ],
   "notebook.cellToolbarLocation": {
     "default": "right",
-    "jupyter-notebook": "right",
+    "jupyter-notebook": "right"
   },
   "notebook.consolidatedRunButton": true,
   "notebook.lineNumbers": "on",
   "notebook.output.wordWrap": true,
   "notebook.stickyScroll.enabled": true,
+  "postman.mcp.notifications.postmanMCP": false,
   "postman.settings.dotenv-detection-notification-visibility": false,
   "Prettier-SQL.denseOperators": true,
   "Prettier-SQL.SQLFlavourOverride": "postgresql",
   "prettier.useTabs": false,
+  "python-envs.terminal.autoActivationType": "shellStartup",
   "python.analysis.autoImportCompletions": true,
   "python.analysis.enableColorPicker": true,
   "python.analysis.enableTroubleshootMissingImports": true,
@@ -180,32 +248,110 @@
   "python.terminal.activateEnvInCurrentTerminal": true,
   "python.terminal.focusAfterLaunch": true,
   "python.terminal.shellIntegration.enabled": true,
+  "python.terminal.useEnvFile": true,
   "redhat.telemetry.enabled": false,
+  "remote.SSH.remotePlatform": {
+    "pmumac": "macOS"
+  },
+  "SAS.connectionProfiles": {
+    "activeProfile": "",
+    "profiles": {}
+  },
+  "security.allowedUNCHosts": [
+    "wsl.localhost"
+  ],
   "security.workspace.trust.untrustedFiles": "open",
+  "sqldeveloper.sqlHistory.historyLimit": 500,
+  "sqldeveloper.telemetry.enabled": false,
   "standard.autoFixOnSave": true,
+  "telemetry.telemetryLevel": "crash",
   "terminal.integrated.copyOnSelection": true,
   "terminal.integrated.cursorBlinking": true,
   "terminal.integrated.cwd": "${workspaceFolder}",
-  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.defaultProfile.linux": "tmux-workspace",
+  "terminal.integrated.defaultProfile.osx": "tmux-workspace",
+  "terminal.integrated.defaultProfile.windows": "tmux-workspace",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
   "terminal.integrated.enableVisualBell": true,
   "terminal.integrated.initialHint": true,
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "icon": "terminal-bash",
+      "path": "bash"
+    },
+    "pwsh": {
+      "icon": "terminal-powershell",
+      "path": "pwsh"
+    },
+    "tmux-workspace": {
+      "args": [
+        "new-session",
+        "-A",
+        "-s",
+        "${workspaceFolderBasename}"
+      ],
+      "path": "tmux"
+    },
+    "zsh": {
+      "path": "zsh"
+    }
+  },
+  "terminal.integrated.profiles.osx": {
+    "bash": {
+      "args": [
+        "-l"
+      ],
+      "icon": "terminal-bash",
+      "path": "bash"
+    },
+    "pwsh": {
+      "icon": "terminal-powershell",
+      "path": "pwsh"
+    },
+    "tmux-workspace": {
+      "args": [
+        "new-session",
+        "-A",
+        "-s",
+        "${workspaceFolderBasename}"
+      ],
+      "path": "tmux"
+    },
+    "zsh": {
+      "args": [
+        "-l"
+      ],
+      "path": "zsh"
+    }
+  },
   "terminal.integrated.profiles.windows": {
     "Command Prompt": {
       "args": [],
       "icon": "terminal-cmd",
       "path": [
         "${env:windir}\\Sysnative\\cmd.exe",
-        "${env:windir}\\System32\\cmd.exe",
-      ],
+        "${env:windir}\\System32\\cmd.exe"
+      ]
     },
     "Git Bash": {
-      "args": ["--cd=."],
-      "source": "Git Bash",
+      "args": [
+        "--cd=."
+      ],
+      "source": "Git Bash"
     },
     "PowerShell": {
       "icon": "terminal-powershell",
-      "source": "PowerShell",
+      "source": "PowerShell"
     },
+    "tmux-workspace": {
+      "args": [
+        "new-session",
+        "-A",
+        "-s",
+        "${workspaceFolderBasename}"
+      ],
+      "path": "tmux"
+    }
   },
   "terminal.integrated.scrollback": 9999,
   "terminal.integrated.shellIntegration.enabled": false,
@@ -218,81 +364,13 @@
   "terminal.integrated.tabs.title": "${process} - ${workspaceFolder}",
   "testing.followRunningTest": true,
   "vsicons.dontShowNewVersionMessage": true,
-  "workbench.editor.highlightModifiedTabs": true,
-  "security.allowedUNCHosts": ["wsl.localhost"],
-  "sqldeveloper.sqlHistory.historyLimit": 500,
-  "sqldeveloper.telemetry.enabled": false,
-  "eslint.debug": true,
-  "chat.instructionsFilesLocations": {
-    ".github/instructions": true,
-    ".claude/rules": true,
-    "~/.copilot/instructions": true,
-    "~/.claude/rules": true,
-    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-collections-post-response.instructions.md": true,
-    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-collections-pre-request.instructions.md": true,
-    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-folder-post-response.instructions.md": true,
-    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-folder-pre-request.instructions.md": true,
-    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-http-request-post-response.instructions.md": true,
-    "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-http-request-pre-request.instructions.md": true,
-    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-collections-post-response.instructions.md": true,
-    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-collections-pre-request.instructions.md": true,
-    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-folder-post-response.instructions.md": true,
-    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-folder-pre-request.instructions.md": true,
-    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-http-request-post-response.instructions.md": true,
-    "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-http-request-pre-request.instructions.md": true
-  },
-  "azureResourceManagerTools.parameterFiles": {
-    "/home/dbradley/git/ami-interim-reads-writer/deployment-template.json": "parameters.json",
-    "/home/dbradley/git/ami-interim-reads-writer/deployment_template.json": "parameters.json",
-  },
-  "diffEditor.hideUnchangedRegions.enabled": true,
-  "git.blame.ignoreWhitespace": true,
-  "debug.breakpointsView.presentation": "tree",
-  "docker.extension.enableComposeLanguageServer": false,
-  "postman.mcp.notifications.postmanMCP": false,
-  "chat.disableAIFeatures": true,
-  "remote.SSH.remotePlatform": {
-    "pmumac": "macOS"
-  },
-  "aws.cloudformation.telemetry.enabled": true,
-  "workbench.externalBrowser": "firefox",
-  "workbench.browser.searchEngine": "duckduckgo",
   "workbench.browser.openLocalhostLinks": false,
-  "git.openRepositoryInParentFolders": "always",
-  "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
-  "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
-  "python.terminal.useEnvFile": true,
-  "python-envs.terminal.autoActivationType": "shellStartup",
-  "git.inputValidation": true,
-  "git.verboseCommit": true,
-  "terminal.integrated.enableMultiLinePasteWarning": "never",
-  "dev.containers.repositoryConfigurationPaths": [
-    "~/development/devcontainers"
-  ],
-  "dev.containers.optimisticallyLaunchDocker": false,
+  "workbench.browser.searchEngine": "duckduckgo",
+  "workbench.editor.highlightModifiedTabs": true,
   "workbench.editorAssociations": {
-    "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.tc.json": "default",
     "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.{asl.json,asl.yaml,asl.yml}": "default",
+    "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.tc.json": "default",
     "*.md": "vscode.markdown.editor"
   },
-  "git.worktreeSymlinkFolders": [
-    "node_module/",
-    ".venv/"
-  ],
-  "SAS.connectionProfiles": {
-    "activeProfile": "",
-    "profiles": {}
-  },
-  "telemetry.telemetryLevel": "crash",
-  "editor.textMateWebAssembly": true,
-  "editor.experimentalGpuAcceleration": "editorView",
-  "[csharp]": {
-    "editor.defaultFormatter": "ms-dotnettools.csharp"
-  },
-  "explorer.autoReveal": "focusNoScroll",
-  "git.enableCommitSigning": true,
-  "git-graph.repository.commits.showSignatureStatus": true,
-  "git-graph.repository.sign.commits": true,
-  "git-graph.repository.sign.tags": true,
-  "git.alwaysSignOff": true,
+  "workbench.externalBrowser": "firefox"
 }
