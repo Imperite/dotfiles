@@ -14,9 +14,9 @@ LICENSE
 .config/zsh/**
 .oh-my-zsh/**
 .nuget
-.nuget/**
 .config/pip
-.config/pip/**
+.config/gtk-3.0
+.config/user-dirs.*
 # --- Not Windows: skip everything under AppData ---
 {{- else }}
 AppData
