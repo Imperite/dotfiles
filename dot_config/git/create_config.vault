@@ -2,6 +2,6 @@
 [user]
 	# signingkey = 
 [commit]
-	gpgsign = true
+	# gpgsign = true
 [tag]
-    gpgsign = true
+    # gpgsign = true
