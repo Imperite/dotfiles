@@ -1,0 +1,9 @@
+# List of plugins
+set -g @plugin 'tmux-plugins/tmux-sensible#{{.versions.tmux_sensible}}'
+
+set -g @plugin 'tmux-plugins/tmux-resurrect#{{.versions.tmux_ressurect}}'
+set -g @plugin 'tmux-plugins/tmux-continuum#{{.versions.tmux_continuum}}'
+
+{{- if and (lookPath "fzf") (lookPath "sed")}}
+set -g @plugin 'sainnhe/tmux-fzf#{{.versions.tmux_fzf}}'
+{{ end -}}

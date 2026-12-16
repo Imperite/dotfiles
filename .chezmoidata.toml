@@ -1,0 +1,8 @@
+[versions]
+    tpack = "v2.0.7"
+    tmux_sensible = "v3.0.0"
+    tmux_ressurect = "v4.0.0"
+    tmux_continuum = "v3.1.0"
+    # no release tags so lock to commit
+    tmux_fzf = "ad64bb663096d497a8500469ecc64e9598058242"
+# TODO: oh-my-zsh, zsh-autosuggestions, zsh-syntax-highlighting
