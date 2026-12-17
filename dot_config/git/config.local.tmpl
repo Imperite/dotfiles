@@ -23,11 +23,5 @@
 [credential]
 	# Reuse the Windows-side Git Credential Manager, so WSL shares the same stored token.
 	helper = "/mnt/c/Program\\ Files/Git/mingw64/bin/git-credential-manager.exe"
-	
-{{-   else }}
-# Git Credential Manager wasn't found at the usual Windows path. If Git for Windows is
-# installed per-user, point this at its git-credential-manager.exe (escape spaces with "\\ ").
-# [credential]
-# 	helper = "/mnt/c/Users/<you>/AppData/Local/Programs/Git/mingw64/bin/git-credential-manager.exe"
 {{-   end }}
 {{- end }}
