@@ -45,6 +45,9 @@
     # Refuse to add a file if chezmoi spots something that looks like a token or key.
     secrets = "error"
 
+# # needed to avoid delta breaking visualizations
+pager = ""
+
 [diff]
     {{- if lookPath "delta"}}
     pager = "delta"
