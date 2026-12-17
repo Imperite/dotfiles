@@ -20,7 +20,9 @@ set -g allow-rename off
 # renumber windows after closing
 set -g renumber-windows on
 # set terminal title
-set -g set-titles on          
+set -g set-titles on
+# super useful when using "grouped sessions" and multi-monitor setup
+setw -g aggressive-resize on      
 
 # Enable mouse support
 set -g mouse on
@@ -35,7 +37,16 @@ set -g history-limit 10000
 # Keep keybinds separate for cleanliness
 source-file ~/.config/tmux/keybinds.conf
 
-# Should come last so autoreload can work
-source-file -q ~/.config/tmux/plugins.conf
+# Pulls plugins from .chezmoidata
+{{- range .versions.tpm.plugins }}
+set -g @plugin '{{ . }}'
+{{- end }}
 
+
+# Plugin config
+set -g @resurrect-capture-pane-contents 'on'
+set -g @continuum-restore 'on'
+
+
+# Should come last so autoreload can work
 run '~/.tmux/plugins/tpm/tpack init'

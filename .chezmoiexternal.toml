@@ -9,7 +9,7 @@
 # (~/.config/zsh/omz-custom), which this repo manages separately.
 [".oh-my-zsh"]
     type = "archive"
-    url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/{{ .versions.oh_my_zsh }}.tar.gz"
     exact = true
     stripComponents = 1
     refreshPeriod = "168h"
@@ -26,7 +26,7 @@
 
 [".config/zsh/omz-custom/plugins/zsh-syntax-highlighting"]
     type = "archive"
-    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/master.tar.gz"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/{{ .versions.zsh.syntax_highlighting }}.tar.gz"
     exact = true
     stripComponents = 1
     refreshPeriod = "168h"
