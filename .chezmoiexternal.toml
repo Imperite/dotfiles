@@ -2,18 +2,8 @@
 # `chezmoi update` refreshes them once refreshPeriod has passed;
 # force a refresh with: chezmoi apply --refresh-externals
 #
-# Skipped on native Windows by .chezmoiignore.
-
-# Oh My Zsh itself. "exact" means chezmoi owns this folder completely, so don't
-# put your own plugins/themes inside ~/.oh-my-zsh - they go under ZSH_CUSTOM
-# (~/.config/zsh/omz-custom), which this repo manages separately.
-# [".oh-my-zsh"]
-#     type = "archive"
-#     url = "https://github.com/ohmyzsh/ohmyzsh/archive/{{ .versions.oh_my_zsh }}.tar.gz"
-#     exact = true
-#     stripComponents = 1
-#     refreshPeriod = "168h"
     
+# ZSH plugin manager
 [".antidote"]
     type = "archive"
     url = "{{ (gitHubRelease "mattmc3/antidote" .versions.antidote).TarballURL}}"
@@ -21,23 +11,7 @@
     stripComponents = 1
     refreshPeriod = "720h"
 
-# Third-party plugins and themes: copy this block once per plugin, then add the
-# plugin name to plugins=(...) in your .zshrc.
-#
-[".config/zsh/omz-custom/plugins/zsh-autosuggestions"]
-    type = "archive"
-    url = "https://github.com/zsh-users/zsh-autosuggestions/archive/master.tar.gz"
-    exact = true
-    stripComponents = 1
-    refreshPeriod = "720h"
-
-[".config/zsh/omz-custom/plugins/zsh-syntax-highlighting"]
-    type = "archive"
-    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/{{ .versions.zsh.syntax_highlighting }}.tar.gz"
-    exact = true
-    stripComponents = 1
-    refreshPeriod = "720h"
-
+# Tmux plugin manager
 [".tmux/plugins/tpm"]
     type = "archive"
     url = '{{ gitHubReleaseAssetURL "tmuxpack/tpack" .versions.tpack (printf "tpack_*_%s_%s.tar.gz" .chezmoi.os .chezmoi.arch) }}'

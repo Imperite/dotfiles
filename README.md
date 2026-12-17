@@ -1,10 +1,10 @@
 # Imperite's Dotfiles
 
-My personal dotfiles repo. Because of <reasons>, I work across a variety of OS distributions: Windows/WSL, MacOS, Arch, and Debian (for now). I use [chezmoi](https://www.chezmoi.io) to manage configuring the various environments, and to ensure work-specific customization can synced while also secure and independent of my personal customization.
+My personal dotfiles repo. Because of `<reasons>`, I work across a variety of OS distributions: Windows/WSL, MacOS, Arch, and Debian (for now). I use [chezmoi](https://www.chezmoi.io) to manage configuring the various environments, and to ensure work-specific customization can synced while also secure and independent of my personal customization. Where possible, I'm aiming to pin configuration-related libraries to minimize risk
 
-I may expand this to also have a lightweight, headless version for use on certain machines
+I may expand this to also have a lightweight, headless version for use on certain machines as well.
 
-No secrets should live in this repo. Anything machine-specific or sensitive goes in a local, uncommitted override file (see [Secrets and local overrides](#secrets-and-local-overrides)).
+No secrets should live in this repo. Anything machine-specific or sensitive goes in a local, uncommitted override file.
 
 ---
 
@@ -15,17 +15,20 @@ This repository provides configuration for the following:
   - Github
 
 - VSCode
-- pip/Python
-  - Ruff
+- Alacritty
 
 - Powershell
-- Alacritty
 -  tmux
+    - tpack
 - ZSH
-  - oh-my-zsh
+  - antidote
 
-- GnuPG Agent
+- pip/Python
+  - Ruff
+- Starship
+  - Using a Nerd Font (currently 'Firacode Nerd Font Mono') 
 - Node + NPM
+- GnuPG Agent
 
 
 The configuration files should not cause errors if any pieces are not installed beforehand. 
@@ -68,8 +71,11 @@ TODO: generalize as much as possible for bash?
 
 ZSH global configuration lives in [.zshrc][#zsh-rc]. Private secrets and per-machine configuration should be placed in [.zshrc.local][#zsh-rc-local] to avoid being tracked by Chezmoi.
 
+ZSH plugins are managed using Antidote. Plugins are auto-loaded on startup and defined in [zsh_plugins.txt][#zsh_plugins]. These should ALWAYS be frozen for security reasons.
+
 [#zsh-rc]: ./dot_zshrc
 [#zsh-rc-local]: ./create_dot_zshrc.local.tmpl
+[#zsh_plugins]: ./dot_zsh_plugins.txt
 
 ## Windows Install
 I recently learned the magic of winget for setting up windows environments. Here's the packages I use currently:
@@ -83,7 +89,7 @@ winget install twpayne.chezmoi zoxide fzf psmux Starship.Starship Microsoft.Visu
 Silicon Mac's won't install alacritty because apply requires a 100$ license to approve software. Not impressed.
 
 ```console
-brew install chezmoi fzf git gh git-delta tmux zoxide starship
+brew install chezmoi fzf git gh git-delta tmux zoxide starship font-fira-code-nerd-font
 ```
 
 ## TODO

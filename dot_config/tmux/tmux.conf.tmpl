@@ -27,6 +27,15 @@ setw -g aggressive-resize on
 # Enable mouse support
 set -g mouse on
 
+# OSC 52 clipboard support
+set -g set-clipboard on
+# lets cliboard escape pass through ssh/nesting
+set -g allow-passthrough on
+# set -as terminal-features ',xterm*:clipboard'
+if-shell "uname | grep -q Darwin" {
+    set -s copy-command 'pbcopy'
+}
+
 # Remove delay when pressing escape key
 set -s escape-time 0
 

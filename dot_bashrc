@@ -8,6 +8,9 @@ if [ -z "$VSCODE_PYTHON_AUTOACTIVATE_GUARD" ]; then
     fi
 fi
 # <<< vscode python
+
+source ~/.profile
+
 if command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)"
 fi

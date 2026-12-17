@@ -73,9 +73,9 @@ ZSH_CUSTOM="$HOME/.config/zsh/omz-custom"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+# plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
-source $ZSH/oh-my-zsh.sh
+# source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
@@ -106,7 +106,11 @@ fi
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-alias pip-compile='pip-compile --generate-hashes'
+zstyle ':antidote:bundle' path-style short
+zstyle ':antidote:bundle:*' min-age 7
+
+export YSU_MESSAGE_POSITION="after"
+source ~/.profile
 
 # >>> vscode python
 # version: 0.1.1
@@ -118,6 +122,12 @@ if [ -z "$VSCODE_PYTHON_AUTOACTIVATE_GUARD" ]; then
 fi
 # <<< vscode python
 
+
+if stat ~/.antidote >/dev/null 2>&1; then
+  source ~/.antidote/antidote.zsh
+  antidote load
+fi
+
 # helper config
 if command -v fzf >/dev/null 2>&1; then
   source <(fzf --zsh)
@@ -126,13 +136,6 @@ fi
 if command -v git >/dev/null 2>&1; then
   eval "$(zoxide init --cmd cd zsh)"
 fi
-
-if stat ./.antidote >/dev/null 2>&1; then
-  source ./.antidote/antidote.zsh
-  antidote load
-  echo "loaded antidote\r\n"
-fi
-
 
 # Setup starship prompt
 if command -v starship >/dev/null 2>&1; then
