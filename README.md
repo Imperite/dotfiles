@@ -1,11 +1,10 @@
 # Imperite's Dotfiles
 
-My personal dotfiles repo. Because of `<reasons>`, I work across a variety of OS distributions: Windows/WSL, MacOS, Arch, and Debian (for now). I use [chezmoi](https://www.chezmoi.io) to manage configuring the various environments, and to ensure work-specific customization can synced while also secure and independent of my personal customization. Where possible, I'm aiming to pin configuration-related libraries to minimize risk
+My personal dotfiles repo. Because of `<reasons>`, I work across a variety of OS distributions: Windows/WSL, MacOS, Arch, and Debian (for now, trying to avoid Fedora too...). I use [chezmoi](https://www.chezmoi.io) to manage configuring the various environments, and to ensure work-specific customization can synced while also secure and independent of my personal customization. Where possible, I'm aiming to pin configuration-related libraries to minimize risk
 
 I may expand this to also have a lightweight, headless version for use on certain machines as well.
 
-No secrets should live in this repo. Anything machine-specific or sensitive goes in a local, uncommitted override file.
-
+No secrets should live in this repo for... obvious reasons.
 ---
 
 ## Configuration List
@@ -30,10 +29,10 @@ This repository provides configuration for the following:
 - Node + NPM
 - GnuPG Agent
 
-
-The configuration files should not cause errors if any pieces are not installed beforehand. 
-
 (I may also expand this to add linux desktop env config as well soon)
+
+A major goal of this for me is that the configuration files should not cause errors if any pieces are not installed beforehand. 
+
 
 ## Setup
 ### 1. Prerequisites
@@ -46,7 +45,7 @@ To install on a new computer, run:
 chezmoi init https://Imperite@github.com/Imperite/dotfiles.git
 ```
 
-(or drop `Imperite@`) if you are not me ;) You'll need to provide the PAT if you want to be able to push changes back up from that computer.
+(or drop `Imperite@`) if you are not me ;) You'll need to provide the PAT if you want to be able to push changes back up from that computer from a work laptop. 
 
 This will ask for information about the computer, which will be used to define chezmoi's initial configuration defaults. This can be changed in the future as necessary.
 
@@ -95,5 +94,4 @@ brew install chezmoi fzf git gh git-delta tmux zoxide starship font-fira-code-ne
 ## TODO
 
 - add linux desktop config
-- Explore tmux extensions and config
- 
+- cleanup install instructions and add them for arch/debian
