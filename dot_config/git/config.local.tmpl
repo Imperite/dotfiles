@@ -9,7 +9,9 @@
 {{- if eq .chezmoi.os "darwin" }}
 [credential]
 	helper = osxkeychain
-	
+{{- else if and (eq .chezmoi.os "linux") (stat "/usr/lib/git-core/git-credential-libsecret")}}
+[credential]
+	helper = "/usr/lib/git-core/git-credential-libsecret"
 {{- else if eq .chezmoi.os "windows" }}
 [credential]
 	# Git Credential Manager ships with Git for Windows and stores tokens in Windows Credential Manager.
