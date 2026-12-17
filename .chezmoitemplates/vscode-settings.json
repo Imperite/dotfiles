@@ -372,5 +372,6 @@
     "{git,gitlens,conflictResolution,vscode-local-history}:/**/*.tc.json": "default",
     "*.md": "vscode.markdown.editor"
   },
-  "workbench.externalBrowser": "firefox"
+  "workbench.externalBrowser": "firefox",
+  "terminal.integrated.fontFamily": "'Firacode Nerd Font Mono'"
 }

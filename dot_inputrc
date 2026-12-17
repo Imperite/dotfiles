@@ -7,14 +7,17 @@ $include /etc/inputrc
 set completion-ignore-case on
 # Treat - and _ as interchangable for completion
 set completion-map-case on 
-# allow displaying common prefix in diff color
-set colored-completion-prefix on
+# List all matches in case multiple possible completions are possible
+set show-all-if-ambiguous on
+
+set menu-complete-display-prefix on
+TAB: menu-complete
 
 # Color highlighting
 set colored-stats On
- 
-# List all matches in case multiple possible completions are possible
-set show-all-if-ambiguous on
+# allow displaying common prefix in diff color
+set colored-completion-prefix on
+
 
 # Immediately add a trailing slash when autocompleting symlinks to directories
 set mark-symlinked-directories on

@@ -7,12 +7,19 @@
 # Oh My Zsh itself. "exact" means chezmoi owns this folder completely, so don't
 # put your own plugins/themes inside ~/.oh-my-zsh - they go under ZSH_CUSTOM
 # (~/.config/zsh/omz-custom), which this repo manages separately.
-[".oh-my-zsh"]
+# [".oh-my-zsh"]
+#     type = "archive"
+#     url = "https://github.com/ohmyzsh/ohmyzsh/archive/{{ .versions.oh_my_zsh }}.tar.gz"
+#     exact = true
+#     stripComponents = 1
+#     refreshPeriod = "168h"
+    
+[".antidote"]
     type = "archive"
-    url = "https://github.com/ohmyzsh/ohmyzsh/archive/{{ .versions.oh_my_zsh }}.tar.gz"
+    url = "{{ (gitHubRelease "mattmc3/antidote" .versions.antidote).TarballURL}}"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
+    refreshPeriod = "720h"
 
 # Third-party plugins and themes: copy this block once per plugin, then add the
 # plugin name to plugins=(...) in your .zshrc.
@@ -22,16 +29,18 @@
     url = "https://github.com/zsh-users/zsh-autosuggestions/archive/master.tar.gz"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
+    refreshPeriod = "720h"
 
 [".config/zsh/omz-custom/plugins/zsh-syntax-highlighting"]
     type = "archive"
     url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/{{ .versions.zsh.syntax_highlighting }}.tar.gz"
     exact = true
     stripComponents = 1
-    refreshPeriod = "168h"
+    refreshPeriod = "720h"
 
 [".tmux/plugins/tpm"]
     type = "archive"
-    url= "{{ gitHubReleaseAssetURL "tmuxpack/tpack" .versions.tpack (printf "tpack_*_%s_%s.tar.gz" .chezmoi.os .chezmoi.arch) }}"
+    url = '{{ gitHubReleaseAssetURL "tmuxpack/tpack" .versions.tpack (printf "tpack_*_%s_%s.tar.gz" .chezmoi.os .chezmoi.arch) }}'
     executable = true
+    exact = true
+    refreshPeriod = "720h"
