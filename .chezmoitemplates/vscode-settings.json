@@ -101,16 +101,16 @@
   "better-comments.highlightPlainText": true,
   "chat.disableAIFeatures": true,
   "chat.instructionsFilesLocations": {
-    ".claude/rules": true,
     ".github/instructions": true,
+    ".claude/rules": true,
+    "~/.copilot/instructions": true,
+    "~/.claude/rules": true,
     "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-collections-post-response.instructions.md": true,
     "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-collections-pre-request.instructions.md": true,
     "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-folder-post-response.instructions.md": true,
     "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-folder-pre-request.instructions.md": true,
     "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-http-request-post-response.instructions.md": true,
     "/var/folders/gm/7t50d8m506d18zrxjhw4s2wc0000gp/T/postman-http-request-pre-request.instructions.md": true,
-    "~/.claude/rules": true,
-    "~/.copilot/instructions": true,
     "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-collections-post-response.instructions.md": true,
     "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-collections-pre-request.instructions.md": true,
     "C:\\Users\\DAVID~1.BRA\\AppData\\Local\\Temp\\postman-folder-post-response.instructions.md": true,
@@ -375,3 +375,4 @@
   "workbench.externalBrowser": "firefox",
   "terminal.integrated.fontFamily": "'Firacode Nerd Font Mono'"
 }
+
