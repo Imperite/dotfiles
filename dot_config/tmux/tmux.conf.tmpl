@@ -43,16 +43,23 @@ set -s escape-time 0
 # Increase scrollback buffer size
 set -g history-limit 10000
 
+
 # Keep keybinds separate for cleanliness
 source-file ~/.config/tmux/keybinds.conf
 
+# Put theming/display styling in separate files
+source-file ~/.config/tmux/theme.conf
+
 # Pulls plugins from .chezmoidata
+set -g @tpack-version '{{ .versions.tpack }}'
 {{- range .versions.tpm.plugins }}
 set -g @plugin '{{ . }}'
 {{- end }}
 
 
 # Plugin config
+set -g @tpack-update-mode 'prompt'
+
 set -g @resurrect-capture-pane-contents 'on'
 set -g @continuum-restore 'on'
 
