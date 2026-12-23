@@ -9,6 +9,9 @@
 {{- $email := promptStringOnce . "email" (printf "Git email to use on this %s machine" $machine) -}}
 {{- $isWSL := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 
+# chezmoiexternal pulls break terminal \r line alignment
+progress=false
+
 [data]
     machine = {{ $machine | quote }}
     name = {{ $name | quote }}
@@ -51,7 +54,7 @@
     secrets = "error"
 
 # # needed to avoid delta breaking visualizations
-pager = ""
+# pager = ""
 
 [diff]
     {{- if lookPath "delta"}}
