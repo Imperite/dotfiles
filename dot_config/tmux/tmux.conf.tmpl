@@ -50,6 +50,10 @@ source-file ~/.config/tmux/keybinds.conf
 # Put theming/display styling in separate files
 source-file ~/.config/tmux/theme.conf
 
+# Add remote server config if this is an ssh session
+if-shell 'test -n "$SSH_CLIENT"' \ 'source-file ~/.config/tmux/remote.conf'
+
+
 # Pulls plugins from .chezmoidata
 set -g @tpack-version '{{ .versions.tpack }}'
 {{- range .versions.tpm.plugins }}
