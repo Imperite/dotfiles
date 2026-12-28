@@ -33,7 +33,9 @@ Library/**
 # --- VS Code's Linux settings path only applies to desktop Linux (WSL uses the Windows side) ---
 {{- if or (ne .chezmoi.os "linux") .isWSL }}
 .config/Code
+.config/Code/**
 .config/Code - OSS
+.config/Code - OSS/**
 {{- end }}
 
 {{- if .isHeadless}}
@@ -41,13 +43,17 @@ Library/**
 *
 !.bashrc
 !.inputrc
+!.config
 !.config/git
+!.config/git/**
 !.config/tmux
+!.config/tmux/**
 !.config/starship.toml
 
 {{- if lookPath "zsh"}}
 !.zshrc
 !.config/zsh
+!.config/zsh/**
 {{- end}}
 
 {{- end }}
