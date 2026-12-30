@@ -4,7 +4,7 @@
 #
     
 # ZSH plugin manager
-[".antidote"]
+[".config/zsh/.antidote"]
     type = "archive"
     url = "{{ (gitHubRelease "mattmc3/antidote" .versions.antidote).TarballURL}}"
     exact = true

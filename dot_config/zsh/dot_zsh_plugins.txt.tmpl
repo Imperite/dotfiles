@@ -1,5 +1,9 @@
 # used by antidote to manage zsh plugins automatically
 
+
+preset:mattmc3/zephyr pin:ab39a387fdedd6b5ce07f16b50bf62e22e4cdda1
+preset:ohmyzsh/ohmyzsh pin:00c141115932577ef6b619e18e9238bf3ffdb283
+
 aloxaf/fzf-tab tag:^1.3
 
 # fish-like suggestions
@@ -12,7 +16,6 @@ zsh-users/zsh-syntax-highlighting pin:0c549153c86faeac6078497c9c34a4abb11da001
 MichaelAquilina/zsh-you-should-use tag:^1
 
 getantidote/use-omz
-preset:ohmyzsh/ohmyzsh pin:00c141115932577ef6b619e18e9238bf3ffdb283
 ohmyzsh/ohmyzsh path:lib
 using:ohmyzsh/ohmyzsh path:plugins
 chezmoi
@@ -30,5 +33,13 @@ sudo
 # docker-compose
 # systemd
 
+# Let custom completions override others
+${ZDOTDIR:-$HOME}/completions kind:fpath
+
+using:mattmc3/zephyr path:plugins
+{{- if eq .chezmoi.os "darwin" }}
+# Load completions from homebrew
+homebrew
+{{- end}}
 # Needs to come twoards end
-mattmc3/zephyr path:plugins/completion
+completion 

@@ -106,6 +106,8 @@ fi
 zstyle ':antidote:bundle' path-style short
 zstyle ':antidote:bundle:*' min-age 7
 
+zstyle ':zephyr:plugin:completion' 'use-xdg-basedirs' 'yes'
+
 export YSU_MESSAGE_POSITION="after"
 
 # >>> vscode python
@@ -119,8 +121,8 @@ fi
 # <<< vscode python
 
 
-if stat ~/.antidote >/dev/null 2>&1; then
-  source ~/.antidote/antidote.zsh
+if stat ~/.config/zsh/.antidote >/dev/null 2>&1; then
+  source ~/.config/zsh/.antidote/antidote.zsh
   antidote load
 fi
 

@@ -1,0 +1,7 @@
+# ZSH Env variables.
+
+# Points zsh to look in this folder for other config files
+export ZDOTDIR=${ZDOTDIR:-$HOME/.config/zsh}
+
+# Organize zsh history file in XDG State (machine-specific) directory
+export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"

@@ -1,0 +1,19 @@
+#compdef psql
+
+# Add ZSH psql service completions service from pg_service.conf
+_pg_services() {
+  local service_file="${PGSERVICEFILE:-$HOME/.pg_service.conf}"
+  local -a services
+  [[ -f $service_file ]] || return 1
+  services=(${(f)"$(sed -n 's/^\[\([^]]*\)\].*/\1/p' "$service_file")"})
+  _describe 'postgres service' services
+}
+
+if [[ $words[CURRENT] == service=* ]]; then
+  compset -P 'service='
+  _pg_services
+else
+  _alternative \
+    'services:postgres service:compadd -S "" service=' \
+    'default:psql options:_postgresql'
+fi
