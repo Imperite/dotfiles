@@ -12,7 +12,7 @@
     refreshPeriod = "720h"
 
 # Tmux plugin manager
-[".tmux/plugins/tpm"]
+[".config/tmux/plugins/tpm"]
     type = "archive"
     url = '{{ gitHubReleaseAssetURL "tmuxpack/tpack" .versions.tpack (printf "tpack_*_%s_%s.tar.gz" .chezmoi.os .chezmoi.arch) }}'
     executable = true
